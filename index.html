@@ -1,0 +1,2250 @@
+<!doctype html>
+<html lang="ru" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zerkalo Ideal - Премиум зеркала</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: #0a0e27;
+      overflow-x: hidden;
+      position: relative;
+      color: white;
+    }
+
+    /* Анимированный градиентный фон */
+    .animated-background {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      background: linear-gradient(45deg, #0a0e27, #1a1f3a, #2a1f4a, #1a2f4a);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Улучшенная сетка с пульсацией */
+    .grid-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        linear-gradient(rgba(0, 229, 255, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 229, 255, 0.1) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+      z-index: 1;
+      animation: gridPulse 4s ease-in-out infinite;
+    }
+
+    @keyframes gridPulse {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 0.6; }
+    }
+
+    /* Плавающие све��ящиеся сферы */
+    .floating-orbs {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(40px);
+      opacity: 0.4;
+      animation: floatOrb 20s infinite ease-in-out;
+    }
+
+    .orb:nth-child(1) {
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(0, 229, 255, 0.6), transparent);
+      left: 10%;
+      top: 20%;
+      animation-delay: 0s;
+      animation-duration: 25s;
+    }
+
+    .orb:nth-child(2) {
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(138, 43, 226, 0.5), transparent);
+      right: 10%;
+      top: 40%;
+      animation-delay: 5s;
+      animation-duration: 30s;
+    }
+
+    .orb:nth-child(3) {
+      width: 250px;
+      height: 250px;
+      background: radial-gradient(circle, rgba(255, 0, 128, 0.4), transparent);
+      left: 50%;
+      bottom: 20%;
+      animation-delay: 10s;
+      animation-duration: 20s;
+    }
+
+    @keyframes floatOrb {
+      0%, 100% {
+        transform: translate(0, 0) scale(1);
+      }
+      33% {
+        transform: translate(100px, -100px) scale(1.2);
+      }
+      66% {
+        transform: translate(-80px, 80px) scale(0.9);
+      }
+    }
+
+    /* Звезды на фоне */
+    .stars {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .star {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: white;
+      border-radius: 50%;
+      animation: twinkle 3s infinite ease-in-out;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.5); }
+    }
+
+    .app-container {
+      width: 100%;
+      height: 100%;
+      overflow-y: auto;
+      overflow-x: hidden;
+      position: relative;
+      z-index: 2;
+    }
+
+    .content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+    }
+
+    /* Премиум навигация с эффектом стекла */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 30px;
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(30px) saturate(180%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      animation: navSlideDown 1s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes navSlideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-100px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .logo-container:hover {
+      transform: scale(1.05);
+    }
+
+    .logo-icon {
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #00e5ff 0%, #a855f7 100%);
+      border-radius: 15px;
+      font-size: 1.8em;
+      box-shadow: 
+        0 0 40px rgba(0, 229, 255, 0.6),
+        0 0 80px rgba(168, 85, 247, 0.4),
+        inset 0 0 20px rgba(255, 255, 255, 0.2);
+      animation: logoGlow 3s ease-in-out infinite;
+      position: relative;
+    }
+
+    .logo-icon::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      background: linear-gradient(45deg, #00e5ff, #a855f7, #ff0080, #00e5ff);
+      border-radius: 16px;
+      z-index: -1;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      animation: rotateGradient 3s linear infinite;
+    }
+
+    .logo-container:hover .logo-icon::before {
+      opacity: 1;
+    }
+
+    @keyframes logoGlow {
+      0%, 100% {
+        box-shadow: 
+          0 0 40px rgba(0, 229, 255, 0.6),
+          0 0 80px rgba(168, 85, 247, 0.4),
+          inset 0 0 20px rgba(255, 255, 255, 0.2);
+      }
+      50% {
+        box-shadow: 
+          0 0 60px rgba(0, 229, 255, 0.9),
+          0 0 120px rgba(168, 85, 247, 0.6),
+          inset 0 0 30px rgba(255, 255, 255, 0.3);
+      }
+    }
+
+    @keyframes rotateGradient {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .logo-text {
+      font-size: 1.4em;
+      font-weight: 800;
+      background: linear-gradient(135deg, #00e5ff 0%, #a855f7 50%, #ff0080 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: 1px;
+      text-shadow: 0 0 30px rgba(0, 229, 255, 0.5);
+    }
+
+    .nav-center {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .nav-menu {
+      display: flex;
+      gap: 12px;
+    }
+
+    .nav-btn {
+      padding: 10px 22px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 30px;
+      color: white;
+      font-size: 0.9em;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      backdrop-filter: blur(10px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .nav-btn::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      background: radial-gradient(circle, rgba(0, 229, 255, 0.3), transparent);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+      border-radius: 50%;
+    }
+
+    .nav-btn:hover::before {
+      width: 300px;
+      height: 300px;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(0, 229, 255, 0.5);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(0, 229, 255, 0.3);
+    }
+
+    .admin-btn {
+      background: linear-gradient(135deg, #ff0080 0%, #a855f7 100%);
+      border-color: rgba(255, 0, 128, 0.5);
+      box-shadow: 0 0 20px rgba(255, 0, 128, 0.4);
+    }
+
+    .admin-btn:hover {
+      box-shadow: 0 10px 40px rgba(255, 0, 128, 0.6);
+    }
+
+    .admin-btn.active {
+      background: linear-gradient(135deg, #00e5ff 0%, #a855f7 100%);
+      border-color: rgba(0, 229, 255, 0.5);
+      box-shadow: 0 0 30px rgba(0, 229, 255, 0.6);
+    }
+
+    /* Герой секция с 3D эффектом */
+    .hero-section {
+      text-align: center;
+      padding: 100px 30px 80px;
+      position: relative;
+      perspective: 1000px;
+    }
+
+    .hero-content {
+      animation: heroFadeIn 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+    }
+
+    @keyframes heroFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(60px) rotateX(20deg);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) rotateX(0);
+      }
+    }
+
+    .hero-icon {
+      font-size: 8em;
+      margin-bottom: 30px;
+      display: inline-block;
+      position: relative;
+      animation: iconFloat 4s ease-in-out infinite;
+      filter: drop-shadow(0 0 50px rgba(0, 229, 255, 0.8));
+    }
+
+    @keyframes iconFloat {
+      0%, 100% {
+        transform: translateY(0) rotate(0deg);
+      }
+      25% {
+        transform: translateY(-20px) rotate(5deg);
+      }
+      50% {
+        transform: translateY(0) rotate(0deg);
+      }
+      75% {
+        transform: translateY(-10px) rotate(-5deg);
+      }
+    }
+
+    .hero-icon::after {
+      content: '✨';
+      position: absolute;
+      font-size: 0.3em;
+      animation: sparkle 2s infinite;
+    }
+
+    @keyframes sparkle {
+      0%, 100% {
+        opacity: 0;
+        transform: translate(0, 0) scale(0);
+      }
+      50% {
+        opacity: 1;
+        transform: translate(40px, -40px) scale(1);
+      }
+    }
+
+    .hero-title {
+      font-size: 3.5em;
+      font-weight: 900;
+      background: linear-gradient(135deg, #ffffff 0%, #00e5ff 50%, #a855f7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 25px;
+      line-height: 1.1;
+      text-shadow: 0 0 80px rgba(0, 229, 255, 0.5);
+      letter-spacing: -1px;
+    }
+
+    .hero-subtitle {
+      font-size: 1.3em;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 45px;
+      line-height: 1.7;
+      max-width: 750px;
+      margin-left: auto;
+      margin-right: auto;
+      font-weight: 300;
+    }
+
+    .hero-cta {
+      display: inline-block;
+      padding: 20px 55px;
+      background: linear-gradient(135deg, #00e5ff 0%, #a855f7 100%);
+      color: white;
+      text-decoration: none;
+      border-radius: 50px;
+      font-size: 1.2em;
+      font-weight: 700;
+      box-shadow: 
+        0 20px 60px rgba(0, 229, 255, 0.4),
+        0 0 40px rgba(168, 85, 247, 0.3);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .hero-cta::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+      transition: left 0.6s ease;
+      z-index: -1;
+    }
+
+    .hero-cta:hover::before {
+      left: 100%;
+    }
+
+    .hero-cta:hover {
+      transform: translateY(-6px) scale(1.05);
+      box-shadow: 
+        0 30px 80px rgba(0, 229, 255, 0.6),
+        0 0 60px rgba(168, 85, 247, 0.5);
+    }
+
+    .hero-cta:active {
+      transform: translateY(-3px) scale(1.02);
+    }
+
+    /* Секция карточек с паралаксом */
+    .cards-section {
+      padding: 80px 30px;
+      max-width: 1300px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .catalog-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .section-title {
+      font-size: 3em;
+      background: linear-gradient(135deg, #ffffff 0%, #00e5ff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-weight: 900;
+      letter-spacing: -1px;
+      animation: titleReveal 1s cubic-bezier(0.16, 1, 0.3, 1) 0.6s both;
+    }
+
+    @keyframes titleReveal {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+        letter-spacing: 10px;
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+        letter-spacing: -1px;
+      }
+    }
+
+    .admin-controls {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .add-product-btn, .add-category-btn {
+      padding: 14px 30px;
+      background: linear-gradient(135deg, #00e5ff 0%, #a855f7 100%);
+      color: white;
+      border: none;
+      border-radius: 30px;
+      font-size: 1em;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 10px 40px rgba(0, 229, 255, 0.3);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .add-product-btn:hover, .add-category-btn:hover {
+      transform: translateY(-4px) scale(1.05);
+      box-shadow: 0 15px 50px rgba(0, 229, 255, 0.5);
+    }
+
+    /* Плавающая кнопка добавления */
+    .floating-add-btn {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 70px;
+      height: 70px;
+      background: linear-gradient(135deg, #00e5ff 0%, #a855f7 100%);
+      border: none;
+      border-radius: 50%;
+      color: white;
+      font-size: 2em;
+      cursor: pointer;
+      box-shadow: 0 10px 40px rgba(0, 229, 255, 0.5);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      animation: bounceIn 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+
+    .floating-add-btn.show {
+      display: flex;
+    }
+
+    @keyframes bounceIn {
+      0% {
+        opacity: 0;
+        transform: scale(0) rotate(-180deg);
+      }
+      50% {
+        transform: scale(1.2) rotate(20deg);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+      }
+    }
+
+    .floating-add-btn:hover {
+      transform: rotate(90deg) scale(1.15);
+      box-shadow: 0 15px 60px rgba(0, 229, 255, 0.7);
+    }
+
+    .floating-add-btn:active {
+      transform: rotate(90deg) scale(1.05);
+    }
+
+    .category-filters {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .category-filter {
+      padding: 12px 28px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 25px;
+      color: white;
+      font-size: 0.95em;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+    }
+
+    .category-filter:hover {
+      background: rgba(255, 255, 255, 0.1);
+      transform: translateY(-2px);
+    }
+
+    .category-filter.active {
+      background: linear-gradient(135deg, #00e5ff 0%, #a855f7 100%);
+      border-color: transparent;
+      box-shadow: 0 8px 25px rgba(0, 229, 255, 0.4);
+    }
+
+    .category-filter.admin-mode {
+      padding-right: 50px;
+      position: relative;
+    }
+
+    .delete-category-btn {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 0, 0, 0.2);
+      border: 1px solid rgba(255, 0, 0, 0.4);
+      color: white;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.8em;
+      transition: all 0.2s ease;
+    }
+
+    .delete-category-btn:hover {
+      background: rgba(255, 0, 0, 0.4);
+      transform: translateY(-50%) scale(1.1);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 40px;
+    }
+
+    .product-card {
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 25px;
+      overflow: hidden;
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      animation: cardEntry 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+      cursor: pointer;
+    }
+
+    @keyframes cardEntry {
+      from {
+        opacity: 0;
+        transform: translateY(50px) scale(0.9);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .product-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.1), rgba(168, 85, 247, 0.1));
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      z-index: 0;
+    }
+
+    .product-card:hover::before {
+      opacity: 1;
+    }
+
+    .product-card:hover {
+      transform: translateY(-15px) scale(1.02);
+      box-shadow: 
+        0 30px 80px rgba(0, 229, 255, 0.3),
+        0 0 60px rgba(168, 85, 247, 0.2),
+        inset 0 0 40px rgba(255, 255, 255, 0.05);
+      border-color: rgba(0, 229, 255, 0.5);
+    }
+
+    .card-image {
+      width: 100%;
+      height: 240px;
+      background: linear-gradient(135deg, #1e3a8a 0%, #6366f1 50%, #00e5ff 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5em;
+      position: relative;
+      overflow: hidden;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .card-image::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: conic-gradient(
+        transparent,
+        rgba(255, 255, 255, 0.3),
+        transparent 30%
+      );
+      animation: rotateShimmer 4s linear infinite;
+    }
+
+    @keyframes rotateShimmer {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .card-image::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.3), transparent 50%);
+    }
+
+    .card-image-emoji {
+      position: relative;
+      z-index: 2;
+    }
+
+    .card-content {
+      padding: 30px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-title {
+      font-size: 1.6em;
+      font-weight: 800;
+      color: white;
+      margin-bottom: 12px;
+      letter-spacing: -0.5px;
+    }
+
+    .card-description {
+      font-size: 1em;
+      color: rgba(255, 255, 255, 0.7);
+      line-height: 1.7;
+      margin-bottom: 25px;
+      font-weight: 300;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .card-price {
+      font-size: 1.9em;
+      font-weight: 900;
+      background: linear-gradient(135deg, #00e5ff 0%, #a855f7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 0 20px rgba(0, 229, 255, 0.5));
+    }
+
+    .card-badge {
+      background: linear-gradient(135deg, #00e5ff 0%, #a855f7 100%);
+      color: white;
+      padding: 8px 20px;
+      border-radius: 25px;
+      font-size: 0.85em;
+      font-weight: 700;
+      box-shadow: 0 0 30px rgba(0, 229, 255, 0.6);
+      letter-spacing: 1px;
+    }
+
+    .card-actions {
+      display: none;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .card-actions.admin-mode {
+      display: flex;
+    }
+
+    .card-button {
+      flex: 1;
+      padding: 16px;
+      background: linear-gradient(135deg, #00e5ff 0%, #a855f7 100%);
+      color: white;
+      border: none;
+      border-radius: 15px;
+      font-size: 1.05em;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 10px 40px rgba(0, 229, 255, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-button::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+
+    .card-button:hover::before {
+      width: 400px;
+      height: 400px;
+    }
+
+    .card-button:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 15px 50px rgba(0, 229, 255, 0.5);
+    }
+
+    .card-button:active {
+      transform: translateY(-2px);
+    }
+
+    .icon-btn {
+      padding: 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      color: white;
+      font-size: 1.2em;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      transform: translateY(-2px);
+    }
+
+    .icon-btn.delete-btn:hover {
+      background: rgba(255, 0, 0, 0.2);
+      border-color: rgba(255, 0, 0, 0.5);
+    }
+
+    /* Модальное окно */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      padding: 20px;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-content {
+      background: rgba(26, 31, 58, 0.95);
+      backdrop-filter: blur(30px);
+      border: 1px solid rgba(0, 229, 255, 0.3);
+      border-radius: 25px;
+      padding: 40px;
+      max-width: 600px;
+      width: 100%;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+      animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      max-height: 90%;
+      overflow-y: auto;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(50px) scale(0.9);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .modal-title {
+      font-size: 2em;
+      font-weight: 800;
+      background: linear-gradient(135deg, #00e5ff 0%, #a855f7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 30px;
+    }
+
+    .form-group {
+      margin-bottom: 25px;
+    }
+
+    .form-label {
+      display: block;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 0.95em;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .form-input,
+    .form-textarea,
+    .form-select {
+      width: 100%;
+      padding: 14px 18px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      color: white;
+      font-size: 1em;
+      font-family: inherit;
+      transition: all 0.3s ease;
+    }
+
+    .form-input:focus,
+    .form-textarea:focus,
+    .form-select:focus {
+      outline: none;
+      border-color: rgba(0, 229, 255, 0.5);
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: 0 0 20px rgba(0, 229, 255, 0.2);
+    }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .form-select {
+      cursor: pointer;
+    }
+
+    .form-select option {
+      background: #1a1f3a;
+      color: white;
+    }
+
+    .image-selector {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .image-option {
+      aspect-ratio: 1;
+      background: rgba(255, 255, 255, 0.05);
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      overflow: hidden;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+
+    .image-option:hover {
+      border-color: rgba(0, 229, 255, 0.5);
+      transform: scale(1.05);
+    }
+
+    .image-option.selected {
+      border-color: #00e5ff;
+      box-shadow: 0 0 20px rgba(0, 229, 255, 0.5);
+      transform: scale(1.05);
+    }
+
+    .image-option.selected::after {
+      content: '✓';
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      background: #00e5ff;
+      color: white;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 0.9em;
+    }
+
+    .image-upload {
+      grid-column: 1 / -1;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 2px dashed rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .image-upload:hover {
+      border-color: rgba(0, 229, 255, 0.5);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .image-upload input {
+      display: none;
+    }
+
+    .upload-preview {
+      max-width: 100%;
+      max-height: 150px;
+      margin-top: 12px;
+      border-radius: 8px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 15px;
+      margin-top: 35px;
+    }
+
+    .btn-primary {
+      flex: 1;
+      padding: 16px;
+      background: linear-gradient(135deg, #00e5ff 0%, #a855f7 100%);
+      color: white;
+      border: none;
+      border-radius: 15px;
+      font-size: 1.1em;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 10px 40px rgba(0, 229, 255, 0.3);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 50px rgba(0, 229, 255, 0.5);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      flex: 1;
+      padding: 16px;
+      background: rgba(255, 255, 255, 0.05);
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 15px;
+      font-size: 1.1em;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+      transform: translateY(-3px);
+    }
+
+    /* Уведомления */
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: rgba(0, 229, 255, 0.95);
+      color: white;
+      padding: 18px 28px;
+      border-radius: 15px;
+      box-shadow: 0 10px 40px rgba(0, 229, 255, 0.5);
+      font-weight: 600;
+      z-index: 3000;
+      animation: slideInRight 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes slideInRight {
+      from {
+        opacity: 0;
+        transform: translateX(100px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .toast.error {
+      background: rgba(255, 50, 100, 0.95);
+    }
+
+    .loading-spinner {
+      display: inline-block;
+      width: 18px;
+      height: 18px;
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin-right: 10px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Секци�� контактов */
+    .contact-section {
+      text-align: center;
+      padding: 100px 30px;
+      background: rgba(255, 255, 255, 0.02);
+      backdrop-filter: blur(20px);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #00e5ff, transparent);
+      animation: scanline 3s linear infinite;
+    }
+
+    @keyframes scanline {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+
+    .contact-title {
+      font-size: 2.6em;
+      background: linear-gradient(135deg, #ffffff 0%, #00e5ff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 50px;
+      font-weight: 900;
+      animation: titleReveal 1s cubic-bezier(0.16, 1, 0.3, 1) 1.8s both;
+    }
+
+    .social-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .social-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 20px 45px;
+      border-radius: 50px;
+      font-size: 1.15em;
+      font-weight: 700;
+      text-decoration: none;
+      color: white;
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+    }
+
+    .social-btn::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.3), transparent 70%);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+      border-radius: 50%;
+    }
+
+    .social-btn:hover::before {
+      width: 400px;
+      height: 400px;
+    }
+
+    .social-btn span {
+      position: relative;
+      z-index: 1;
+    }
+
+    .whatsapp-btn {
+      background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+    }
+
+    .whatsapp-btn:hover {
+      transform: translateY(-8px) scale(1.08);
+      box-shadow: 0 25px 70px rgba(37, 211, 102, 0.5);
+    }
+
+    .instagram-btn {
+      background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    }
+
+    .instagram-btn:hover {
+      transform: translateY(-8px) scale(1.08);
+      box-shadow: 0 25px 70px rgba(188, 24, 136, 0.5);
+    }
+
+    .social-icon {
+      font-size: 1.6em;
+    }
+
+    /* Футер */
+    .footer {
+      text-align: center;
+      padding: 50px 30px;
+      background: rgba(0, 0, 0, 0.4);
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 0.95em;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .footer-text {
+      margin-bottom: 12px;
+      font-weight: 300;
+      letter-spacing: 0.5px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 80px 30px;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .empty-state-icon {
+      font-size: 5em;
+      margin-bottom: 20px;
+      opacity: 0.5;
+    }
+
+    .empty-state-text {
+      font-size: 1.3em;
+      margin-bottom: 15px;
+    }
+
+    /* Мобильная адаптация */
+    @media (max-width: 768px) {
+      .hero-title {
+        font-size: 2.2em;
+      }
+
+      .hero-subtitle {
+        font-size: 1.1em;
+      }
+
+      .hero-icon {
+        font-size: 5em;
+      }
+
+      .section-title {
+        font-size: 2em;
+      }
+
+      .catalog-header {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .admin-controls {
+        width: 100%;
+        justify-content: stretch;
+      }
+
+      .add-product-btn, .add-category-btn {
+        flex: 1;
+        justify-content: center;
+      }
+
+      .cards-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .navbar {
+        padding: 15px 20px;
+        flex-wrap: wrap;
+        gap: 15px;
+      }
+
+      .nav-center {
+        position: static;
+        transform: none;
+        width: 100%;
+        order: 3;
+      }
+
+      .admin-btn {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .logo-text {
+        font-size: 1.1em;
+      }
+
+      .nav-btn {
+        padding: 8px 16px;
+        font-size: 0.85em;
+      }
+
+      .social-buttons {
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .social-btn {
+        width: 100%;
+        max-width: 300px;
+      }
+
+      .modal-content {
+        padding: 30px 25px;
+      }
+
+      .modal-title {
+        font-size: 1.6em;
+      }
+
+      .modal-actions {
+        flex-direction: column;
+      }
+
+      .toast {
+        left: 20px;
+        right: 20px;
+        bottom: 20px;
+      }
+
+      .image-selector {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .floating-add-btn {
+        width: 60px;
+        height: 60px;
+        font-size: 1.6em;
+        bottom: 20px;
+        right: 20px;
+      }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body class="h-full"><!-- Анимированный фон -->
+  <div class="animated-background"></div>
+  <div class="grid-overlay"></div><!-- П��авающие сферы -->
+  <div class="floating-orbs">
+   <div class="orb"></div>
+   <div class="orb"></div>
+   <div class="orb"></div>
+  </div><!-- Звезды -->
+  <div class="stars" id="starsContainer"></div>
+  <div class="app-container">
+   <div class="content"><!-- Навигация -->
+    <nav class="navbar">
+     <div class="logo-container">
+      <div class="logo-icon">
+       💎
+      </div>
+      <div class="logo-text" id="companyName">
+       Zerkalo Ideal
+      </div>
+     </div>
+     <div class="nav-center"><button class="nav-btn admin-btn" id="adminToggle" onclick="toggleAdminMode()"> 🔐 Режим владельца </button>
+     </div>
+     <div class="nav-menu"><button class="nav-btn" onclick="document.getElementById('catalog').scrollIntoView({behavior: 'smooth'})">Каталог</button> <button class="nav-btn" onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})">Контакты</button>
+     </div>
+    </nav><!-- Герой секция -->
+    <section class="hero-section">
+     <div class="hero-content">
+      <div class="hero-icon">
+       🪞
+      </div>
+      <h1 class="hero-title" id="heroTitle">Премиум зеркала для вашего интерьера</h1>
+      <p class="hero-subtitle" id="heroSubtitle">Трансформируйте пространство с нашими эксклюзивными зеркалами ручной работы. Качество, стиль и элегантность в каждой детали.</p><a href="#catalog" class="hero-cta" onclick="event.preventDefault(); document.getElementById('catalog').scrollIntoView({behavior: 'smooth'})">Смотреть коллекцию</a>
+     </div>
+    </section><!-- Секция каталога -->
+    <section class="cards-section" id="catalog">
+     <div class="catalog-header">
+      <h2 class="section-title" id="catalogTitle">Наша коллекция</h2>
+      <div class="admin-controls" id="adminControls" style="display: none;"><button class="add-product-btn" onclick="openAddProductModal()"> <span>➕</span> <span>Добавить товар</span> </button> <button class="add-category-btn" onclick="openAddCategoryModal()"> <span>📁</span> <span>Добавить категорию</span> </button>
+      </div>
+     </div>
+     <div class="category-filters" id="categoryFilters"></div>
+     <div class="cards-grid" id="productsGrid"></div>
+    </section><!-- Секция контактов -->
+    <section class="contact-section" id="contact">
+     <h3 class="contact-title" id="contactTitle">Свяжитесь с нами</h3>
+     <div class="social-buttons"><a href="https://wa.me/+996501440237" target="_blank" rel="noopener noreferrer" class="social-btn whatsapp-btn"> <span class="social-icon">📱</span> <span>WhatsApp</span> </a> <a href="https://instagram.com/zerkalo_ideal" target="_blank" rel="noopener noreferrer" class="social-btn instagram-btn"> <span class="social-icon">📸</span> <span>Instagram</span> </a>
+     </div>
+    </section><!-- Футер -->
+    <footer class="footer">
+     <p class="footer-text">✨ Качество и стиль с 2024 года</p>
+     <p>© 2024 Zerkalo Ideal. Все права защищены.</p>
+    </footer>
+   </div>
+  </div><!-- Плавающая кнопка добавления --> <button class="floating-add-btn" id="floatingAddBtn" onclick="openAddProductModal()" title="Добавить товар"> ➕ </button> <!-- Модальное окно пароля -->
+  <div class="modal-overlay" id="passwordModal">
+   <div class="modal-content" style="max-width: 400px;">
+    <h3 class="modal-title">🔐 Вход для владельца</h3>
+    <form id="passwordForm" onsubmit="handlePasswordSubmit(event)">
+     <div class="form-group"><label for="adminPassword" class="form-label">Введите пароль</label> <input type="password" id="adminPassword" class="form-input" placeholder="Пароль" required>
+     </div>
+     <div class="modal-actions"><button type="submit" class="btn-primary">Войти</button> <button type="button" class="btn-secondary" onclick="closePasswordModal()">Отмена</button>
+     </div>
+    </form>
+   </div>
+  </div><!-- Модальное окно добавления/редактирования товара -->
+  <div class="modal-overlay" id="productModal">
+   <div class="modal-content">
+    <h3 class="modal-title" id="productModalTitle">Добавить товар</h3>
+    <form id="productForm" onsubmit="handleProductFormSubmit(event)">
+     <div class="form-group"><label class="form-label">Выберите картинку</label>
+      <div class="image-selector">
+       <div class="image-option" data-image="gradient1" onclick="selectImage('gradient1')" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"></div>
+       <div class="image-option" data-image="gradient2" onclick="selectImage('gradient2')" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);"></div>
+       <div class="image-option" data-image="gradient3" onclick="selectImage('gradient3')" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);"></div>
+       <div class="image-option" data-image="gradient4" onclick="selectImage('gradient4')" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);"></div>
+       <div class="image-option" data-image="gradient5" onclick="selectImage('gradient5')" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);"></div>
+       <div class="image-option" data-image="gradient6" onclick="selectImage('gradient6')" style="background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);"></div>
+       <div class="image-option" data-image="gradient7" onclick="selectImage('gradient7')" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);"></div><label class="image-upload"> <input type="file" accept="image/*" onchange="handleImageUpload(event)">
+        <div>
+         📤 Загрузить свою картинку
+        </div><img id="uploadPreview" class="upload-preview" style="display: none;"> </label>
+      </div><input type="hidden" id="productImage" required>
+     </div>
+     <div class="form-group"><label for="productEmoji" class="form-label">Эмодзи товара</label> <select id="productEmoji" class="form-select" required> <option value="🪞">🪞 Зеркало</option> <option value="🌟">🌟 Звезда</option> <option value="💫">💫 Сияние</option> <option value="✨">✨ Блеск</option> <option value="🎨">🎨 Искусство</option> <option value="🔆">🔆 Солнце</option> <option value="💎">💎 Алмаз</option> <option value="🌙">🌙 Луна</option> <option value="⭐">⭐ Звезда 2</option> <option value="🔮">🔮 Магия</option> </select>
+     </div>
+     <div class="form-group"><label for="productTitle" class="form-label">Название товара</label> <input type="text" id="productTitle" class="form-input" placeholder="Зеркало &quot;Infinity&quot;" required maxlength="50">
+     </div>
+     <div class="form-group"><label for="productDescription" class="form-label">Описание</label> <textarea id="productDescription" class="form-textarea" placeholder="Круглое зеркало с подсветкой LED..." required maxlength="200"></textarea>
+     </div>
+     <div class="form-group"><label for="productPrice" class="form-label">Цена</label> <input type="text" id="productPrice" class="form-input" placeholder="18 990 ₽" required maxlength="20">
+     </div>
+     <div class="form-group"><label for="productBadge" class="form-label">Бейдж</label> <input type="text" id="productBadge" class="form-input" placeholder="ХИТ" required maxlength="15">
+     </div>
+     <div class="form-group"><label for="productCategory" class="form-label">Категория</label> <select id="productCategory" class="form-select" required> <option value="">Выберите категорию</option> </select>
+     </div>
+     <div class="modal-actions"><button type="submit" class="btn-primary" id="productSubmitBtn"> <span id="productSubmitBtnText">Добавить</span> </button> <button type="button" class="btn-secondary" onclick="closeProductModal()">Отмена</button>
+     </div>
+    </form>
+   </div>
+  </div><!-- Модальное окно добавления категории -->
+  <div class="modal-overlay" id="categoryModal">
+   <div class="modal-content" style="max-width: 450px;">
+    <h3 class="modal-title">📁 Добавить категорию</h3>
+    <form id="categoryForm" onsubmit="handleCategoryFormSubmit(event)">
+     <div class="form-group"><label for="categoryName" class="form-label">Название категории</label> <input type="text" id="categoryName" class="form-input" placeholder="Настенные зеркала" required maxlength="30">
+     </div>
+     <div class="modal-actions"><button type="submit" class="btn-primary" id="categorySubmitBtn"> <span id="categorySubmitBtnText">Добавить</span> </button> <button type="button" class="btn-secondary" onclick="closeCategoryModal()">Отмена</button>
+     </div>
+    </form>
+   </div>
+  </div>
+  <script>
+    // Генерация звезд
+    function createStars() {
+      const starsContainer = document.getElementById('starsContainer');
+      const numberOfStars = 100;
+      
+      for (let i = 0; i < numberOfStars; i++) {
+        const star = document.createElement('div');
+        star.className = 'star';
+        star.style.left = Math.random() * 100 + '%';
+        star.style.top = Math.random() * 100 + '%';
+        star.style.animationDelay = Math.random() * 3 + 's';
+        star.style.animationDuration = (Math.random() * 2 + 2) + 's';
+        starsContainer.appendChild(star);
+      }
+    }
+
+    createStars();
+
+    // Предустановленные градиенты
+    const gradients = {
+      gradient1: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+      gradient2: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
+      gradient3: 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)',
+      gradient4: 'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)',
+      gradient5: 'linear-gradient(135deg, #fa709a 0%, #fee140 100%)',
+      gradient6: 'linear-gradient(135deg, #30cfd0 0%, #330867 100%)',
+      gradient7: 'linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)'
+    };
+
+    // Состояние приложения
+    let allData = [];
+    let products = [];
+    let categories = [];
+    let isAdminMode = false;
+    let isLoading = false;
+    let editingProduct = null;
+    let selectedImage = null;
+    let selectedCategory = 'Все';
+
+    // Пароль владельца
+    const ADMIN_PASSWORD = '678976';
+
+    // Data SDK конфигурация
+    const dataHandler = {
+      onDataChanged(data) {
+        allData = data;
+        products = data.filter(item => item.type === 'product');
+        categories = data.filter(item => item.type === 'category');
+        
+        renderCategoryFilters();
+        renderProducts();
+        updateCategorySelect();
+      }
+    };
+
+    // ��нициализация Data SDK
+    async function initDataSdk() {
+      if (window.dataSdk) {
+        const result = await window.dataSdk.init(dataHandler);
+        if (!result.isOk) {
+          showToast('Ошибка инициализации данных', true);
+        }
+      }
+    }
+
+    initDataSdk();
+
+    // Переключение режима администратора
+    function toggleAdminMode() {
+      if (isAdminMode) {
+        // Выход
+        isAdminMode = false;
+        updateAdminUI();
+        showToast('Режим владельца выключен');
+      } else {
+        // Вход
+        document.getElementById('passwordModal').classList.add('active');
+      }
+    }
+
+    // Обработка пароля
+    function handlePasswordSubmit(event) {
+      event.preventDefault();
+      const password = document.getElementById('adminPassword').value;
+      
+      if (password === ADMIN_PASSWORD) {
+        isAdminMode = true;
+        updateAdminUI();
+        closePasswordModal();
+        showToast('Добро пожаловать, владелец! 👑');
+      } else {
+        showToast('Неверный пароль', true);
+      }
+    }
+
+    function closePasswordModal() {
+      document.getElementById('passwordModal').classList.remove('active');
+      document.getElementById('passwordForm').reset();
+    }
+
+    // Обновление UI администратора
+    function updateAdminUI() {
+      const adminBtn = document.getElementById('adminToggle');
+      const adminControls = document.getElementById('adminControls');
+      const floatingBtn = document.getElementById('floatingAddBtn');
+      
+      if (isAdminMode) {
+        adminBtn.classList.add('active');
+        adminBtn.innerHTML = '✅ Режим владельца';
+        adminControls.style.display = 'flex';
+        floatingBtn.classList.add('show');
+      } else {
+        adminBtn.classList.remove('active');
+        adminBtn.innerHTML = '🔐 Режим владельца';
+        adminControls.style.display = 'none';
+        floatingBtn.classList.remove('show');
+      }
+      
+      renderProducts();
+      renderCategoryFilters();
+    }
+
+    // ��ыбор изображения
+    function selectImage(imageId) {
+      document.querySelectorAll('.image-option').forEach(el => {
+        el.classList.remove('selected');
+      });
+      
+      const selectedEl = document.querySelector(`[data-image="${imageId}"]`);
+      if (selectedEl) {
+        selectedEl.classList.add('selected');
+      }
+      
+      selectedImage = imageId;
+      document.getElementById('productImage').value = imageId;
+      
+      // Скрыть превью загруженной картинки
+      document.getElementById('uploadPreview').style.display = 'none';
+    }
+
+    // Загрузка своей картинки
+    function handleImageUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const preview = document.getElementById('uploadPreview');
+        preview.src = e.target.result;
+        preview.style.display = 'block';
+        
+        selectedImage = e.target.result;
+        document.getElementById('productImage').value = e.target.result;
+        
+        // Убрать выделение с градиентов
+        document.querySelectorAll('.image-option').forEach(el => {
+          el.classList.remove('selected');
+        });
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // Открыть модалку добавления товара
+    function openAddProductModal() {
+      if (!isAdminMode) {
+        showToast('Требуется вход в режим владельца', true);
+        return;
+      }
+
+      if (categories.length === 0) {
+        showToast('Сначала создайте категорию', true);
+        return;
+      }
+      
+      editingProduct = null;
+      selectedImage = null;
+      document.getElementById('productModalTitle').textContent = 'Добавить товар';
+      document.getElementById('productSubmitBtnText').textContent = 'Доб��вить';
+      document.getElementById('productForm').reset();
+      document.getElementById('productImage').value = '';
+      document.getElementById('uploadPreview').style.display = 'none';
+      document.querySelectorAll('.image-option').forEach(el => {
+        el.classList.remove('selected');
+      });
+      
+      updateCategorySelect();
+      document.getElementById('productModal').classList.add('active');
+    }
+
+    // Открыть модалку редактирования товара
+    function openEditProductModal(productId) {
+      if (!isAdminMode) return;
+      
+      const product = products.find(p => p.__backendId === productId);
+      if (!product) return;
+
+      editingProduct = product;
+      selectedImage = product.image;
+      
+      document.getElementById('productModalTitle').textContent = 'Редактировать товар';
+      document.getElementById('productSubmitBtnText').textContent = 'Сохранить';
+      
+      document.getElementById('productImage').value = product.image;
+      document.getElementById('productEmoji').value = product.emoji;
+      document.getElementById('productTitle').value = product.title;
+      document.getElementById('productDescription').value = product.description;
+      document.getElementById('productPrice').value = product.price;
+      document.getElementById('productBadge').value = product.badge;
+      document.getElementById('productCategory').value = product.category;
+      
+      const preview = document.getElementById('uploadPreview');
+      const label = document.getElementById('uploadLabel');
+      
+      // Выделить выбранное изображение
+      document.querySelectorAll('.image-option').forEach(el => {
+        el.classList.remove('selected');
+      });
+      
+      if (product.image.startsWith('gradient')) {
+        const selectedEl = document.querySelector(`[data-image="${product.image}"]`);
+        if (selectedEl) {
+          selectedEl.classList.add('selected');
+        }
+        preview.style.display = 'none';
+        label.style.display = 'block';
+      } else {
+        preview.src = product.image;
+        preview.style.display = 'block';
+        label.style.display = 'none';
+      }
+      
+      updateCategorySelect();
+      document.getElementById('productModal').classList.add('active');
+    }
+
+    function closeProductModal() {
+      document.getElementById('productModal').classList.remove('active');
+      editingProduct = null;
+      selectedImage = null;
+    }
+
+    // Обработка формы товара
+    async function handleProductFormSubmit(event) {
+      event.preventDefault();
+      
+      if (isLoading || !isAdminMode) return;
+
+      // Проверка лимита
+      if (!editingProduct && products.length >= 999) {
+        showToast('Достигнут максимальный лимит товаров (999)', true);
+        return;
+      }
+
+      const formData = {
+        type: 'product',
+        image: document.getElementById('productImage').value,
+        emoji: document.getElementById('productEmoji').value,
+        title: document.getElementById('productTitle').value,
+        description: document.getElementById('productDescription').value,
+        price: document.getElementById('productPrice').value,
+        badge: document.getElementById('productBadge').value,
+        category: document.getElementById('productCategory').value
+      };
+
+      setProductLoading(true);
+
+      try {
+        if (editingProduct) {
+          const result = await window.dataSdk.update({
+            ...editingProduct,
+            ...formData
+          });
+
+          if (result.isOk) {
+            showToast('Товар обновлен!');
+            closeProductModal();
+          } else {
+            showToast('Ошибка обновления товара', true);
+          }
+        } else {
+          const result = await window.dataSdk.create({
+            id: Date.now().toString(),
+            ...formData,
+            createdAt: new Date().toISOString()
+          });
+
+          if (result.isOk) {
+            showToast('Товар добавлен!');
+            closeProductModal();
+          } else {
+            showToast('Ошибка добавления товара', true);
+          }
+        }
+      } catch (error) {
+        showToast('Произошла ошибка', true);
+      } finally {
+        setProductLoading(false);
+      }
+    }
+
+    // Удаление товара
+    async function deleteProduct(productId) {
+      if (!isAdminMode) return;
+      
+      const product = products.find(p => p.__backendId === productId);
+      if (!product) return;
+
+      const card = document.querySelector(`[data-id="${productId}"]`);
+      const actionsDiv = card.querySelector('.card-actions');
+      const originalHTML = actionsDiv.innerHTML;
+
+      actionsDiv.innerHTML = `
+        <button class="card-button" onclick="confirmDeleteProduct('${productId}', this)" style="background: linear-gradient(135deg, #ff3366 0%, #ff0066 100%);">
+          Подтвердить удаление?
+        </button>
+        <button class="icon-btn" onclick="cancelDeleteProduct('${productId}', \`${originalHTML.replace(/`/g, '\\`')}\`)">
+          ❌
+        </button>
+      `;
+    }
+
+    async function confirmDeleteProduct(productId, btn) {
+      const product = products.find(p => p.__backendId === productId);
+      if (!product) return;
+
+      btn.disabled = true;
+      btn.innerHTML = '<span class="loading-spinner"></span> Удаление...';
+
+      const result = await window.dataSdk.delete(product);
+
+      if (result.isOk) {
+        showToast('Товар удален!');
+      } else {
+        showToast('Ошибка удаления товара', true);
+        btn.disabled = false;
+        btn.textContent = 'Подтвер��ить удаление?';
+      }
+    }
+
+    function cancelDeleteProduct(productId, originalHTML) {
+      const card = document.querySelector(`[data-id="${productId}"]`);
+      const actionsDiv = card.querySelector('.card-actions');
+      actionsDiv.innerHTML = originalHTML;
+    }
+
+    // Категории
+    function openAddCategoryModal() {
+      if (!isAdminMode) {
+        showToast('Требуется вход в режим владельца', true);
+        return;
+      }
+      
+      document.getElementById('categoryForm').reset();
+      delete document.getElementById('categoryForm').dataset.confirmed;
+      
+      // Удалить предупреждение если оно ��сть
+      const warning = document.querySelector('.similar-warning');
+      if (warning) {
+        warning.remove();
+      }
+      
+      document.getElementById('categorySubmitBtnText').textContent = 'Добавить';
+      document.getElementById('categoryModal').classList.add('active');
+    }
+
+    function closeCategoryModal() {
+      document.getElementById('categoryModal').classList.remove('active');
+      delete document.getElementById('categoryForm').dataset.confirmed;
+      
+      // Удалить предупреждение
+      const warning = document.querySelector('.similar-warning');
+      if (warning) {
+        warning.remove();
+      }
+    }
+
+    // Функция для поиска похожих категорий
+    function findSimilarCategory(newCategoryName) {
+      const normalizedNew = newCategoryName.toLowerCase().trim();
+      
+      for (const category of categories) {
+        const normalizedExisting = category.title.toLowerCase().trim();
+        
+        // Точное совпадение
+        if (normalizedNew === normalizedExisting) {
+          return { type: 'exact', category: category.title };
+        }
+        
+        // Одна категория содержит другую
+        if (normalizedNew.includes(normalizedExisting) || normalizedExisting.includes(normalizedNew)) {
+          return { type: 'contains', category: category.title };
+        }
+        
+        // Похожесть по словам (например "настенные зеркала" и "зеркала настенные")
+        const newWords = normalizedNew.split(/\s+/);
+        const existingWords = normalizedExisting.split(/\s+/);
+        const commonWords = newWords.filter(word => existingWords.includes(word));
+        
+        if (commonWords.length > 0 && commonWords.length >= Math.min(newWords.length, existingWords.length) * 0.5) {
+          return { type: 'similar', category: category.title };
+        }
+      }
+      
+      return null;
+    }
+
+    async function handleCategoryFormSubmit(event) {
+      event.preventDefault();
+      
+      if (isLoading || !isAdminMode) return;
+
+      // Проверка лимита
+      if (categories.length >= 999) {
+        showToast('Достигнут максимальный лимит категорий (999)', true);
+        return;
+      }
+
+      const categoryName = document.getElementById('categoryName').value.trim();
+      
+      // Проверка на пустое значение
+      if (!categoryName) {
+        showToast('��ведите название категории', true);
+        return;
+      }
+
+      // Поиск похожей категории
+      const similar = findSimilarCategory(categoryName);
+      
+      if (similar) {
+        if (similar.type === 'exact') {
+          showToast('Такая категория уже существует!', true);
+          return;
+        }
+        
+        // Показать предупреждение о похожей категории
+        const modalContent = document.querySelector('#categoryModal .modal-content');
+        const existingWarning = modalContent.querySelector('.similar-warning');
+        
+        if (existingWarning) {
+          existingWarning.remove();
+        }
+        
+        const warning = document.createElement('div');
+        warning.className = 'similar-warning';
+        warning.style.cssText = `
+          background: rgba(255, 193, 7, 0.15);
+          border: 1px solid rgba(255, 193, 7, 0.4);
+          border-radius: 12px;
+          padding: 15px;
+          margin-bottom: 20px;
+          color: #ffc107;
+          font-size: 0.95em;
+          line-height: 1.5;
+        `;
+        
+        const message = similar.type === 'contains' 
+          ? `⚠️ Найдена похожая категория: <strong>"${similar.category}"</strong><br>Может быть, вы хотели использовать её?`
+          : `⚠️ Найдена похожая категория: <strong>"${similar.category}"</strong><br>Уверены, что хотите создать новую?`;
+        
+        warning.innerHTML = message;
+        
+        const form = document.getElementById('categoryForm');
+        form.insertBefore(warning, form.firstChild);
+        
+        // Изменить текст кнопки
+        const submitBtnText = document.getElementById('categorySubmitBtnText');
+        submitBtnText.textContent = 'Да, создать новую';
+        
+        // Добави��ь флаг подтверждения
+        if (!form.dataset.confirmed) {
+          form.dataset.confirmed = 'true';
+          showToast('Проверьте ��охожую категорию', true);
+          return;
+        }
+      }
+
+      setCategoryLoading(true);
+
+      try {
+        const result = await window.dataSdk.create({
+          id: Date.now().toString(),
+          type: 'category',
+          title: categoryName,
+          createdAt: new Date().toISOString()
+        });
+
+        if (result.isOk) {
+          showToast('Категория добавлена!');
+          closeCategoryModal();
+        } else {
+          showToast('Ошибка добавления категории', true);
+        }
+      } catch (error) {
+        showToast('Произошла ошибка', true);
+      } finally {
+        setCategoryLoading(false);
+      }
+    }
+
+    async function deleteCategory(categoryId) {
+      if (!isAdminMode) return;
+      
+      const category = categories.find(c => c.__backendId === categoryId);
+      if (!category) return;
+
+      // Проверить, есть ли товары в этой категории
+      const hasProducts = products.some(p => p.category === category.title);
+      if (hasProducts) {
+        showToast('Удалите сначала все товары из этой категории', true);
+        return;
+      }
+
+      const result = await window.dataSdk.delete(category);
+
+      if (result.isOk) {
+        showToast('Категория удалена!');
+        if (selectedCategory === category.title) {
+          selectedCategory = 'Все';
+        }
+      } else {
+        showToast('Ошибка удаления категории', true);
+      }
+    }
+
+    // Фильтрация по категориям
+    function filterByCategory(categoryName) {
+      selectedCategory = categoryName;
+      renderCategoryFilters();
+      renderProducts();
+    }
+
+    // Рендеринг фильтров категорий
+    function renderCategoryFilters() {
+      const container = document.getElementById('categoryFilters');
+      
+      const allButton = `
+        <div class="category-filter ${selectedCategory === 'Все' ? 'active' : ''}" onclick="filterByCategory('Все')">
+          Все
+        </div>
+      `;
+      
+      const categoryButtons = categories.map(cat => `
+        <div class="category-filter ${selectedCategory === cat.title ? 'active' : ''} ${isAdminMode ? 'admin-mode' : ''}" onclick="filterByCategory('${cat.title}')">
+          ${cat.title}
+          ${isAdminMode ? `<span class="delete-category-btn" onclick="event.stopPropagation(); deleteCategory('${cat.__backendId}')">×</span>` : ''}
+        </div>
+      `).join('');
+      
+      container.innerHTML = allButton + categoryButtons;
+    }
+
+    // Рендеринг товаров
+    function renderProducts() {
+      const grid = document.getElementById('productsGrid');
+      
+      const filteredProducts = selectedCategory === 'Все' 
+        ? products 
+        : products.filter(p => p.category === selectedCategory);
+      
+      if (filteredProducts.length === 0) {
+        const message = selectedCategory === 'Все' 
+          ? 'Пока нет товаров' 
+          : `Нет товаров в категории "${selectedCategory}"`;
+        
+        grid.innerHTML = `
+          <div class="empty-state" style="grid-column: 1/-1;">
+            <div class="empty-state-icon">📦</div>
+            <div class="empty-state-text">${message}</div>
+            ${isAdminMode && selectedCategory === 'Все' ? '<p style="color: rgba(255,255,255,0.5);">Нажмите "Добавить товар" чтобы создать первый</p>' : ''}
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filteredProducts.map(product => {
+        const imageStyle = product.image.startsWith('gradient') 
+          ? `background: ${gradients[product.image]};` 
+          : `background-image: url('${product.image}');`;
+        
+        return `
+          <article class="product-card" data-id="${product.__backendId}">
+            <div class="card-image" style="${imageStyle}">
+              <span class="card-image-emoji">${product.emoji}</span>
+            </div>
+            <div class="card-content">
+              <h3 class="card-title">${product.title}</h3>
+              <p class="card-description">${product.description}</p>
+              <div class="card-footer">
+                <span class="card-price">${product.price}</span>
+                <span class="card-badge">${product.badge}</span>
+              </div>
+              <div class="card-actions ${isAdminMode ? 'admin-mode' : ''}">
+                <button class="icon-btn" onclick="openEditProductModal('${product.__backendId}')" title="Редактировать">
+                  ✏️
+                </button>
+                <button class="icon-btn delete-btn" onclick="deleteProduct('${product.__backendId}')" title="Удалить">
+                  🗑️
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Обновление селекта категорий
+    function updateCategorySelect() {
+      const select = document.getElementById('productCategory');
+      const currentValue = select.value;
+      
+      select.innerHTML = '<option value="">Выберите категорию</option>' + 
+        categories.map(cat => `<option value="${cat.title}">${cat.title}</option>`).join('');
+      
+      if (currentValue) {
+        select.value = currentValue;
+      }
+    }
+
+    // Установка состояния загрузки
+    function setProductLoading(loading) {
+      isLoading = loading;
+      const submitBtn = document.getElementById('productSubmitBtn');
+      const submitBtnText = document.getElementById('productSubmitBtnText');
+      
+      if (loading) {
+        submitBtn.disabled = true;
+        submitBtnText.innerHTML = '<span class="loading-spinner"></span> Сохранение...';
+      } else {
+        submitBtn.disabled = false;
+        submitBtnText.textContent = editingProduct ? 'Сохранить' : 'Добавить';
+      }
+    }
+
+    function setCategoryLoading(loading) {
+      isLoading = loading;
+      const submitBtn = document.getElementById('categorySubmitBtn');
+      const submitBtnText = document.getElementById('categorySubmitBtnText');
+      
+      if (loading) {
+        submitBtn.disabled = true;
+        submitBtnText.innerHTML = '<span class="loading-spinner"></span> Добавление...';
+      } else {
+        submitBtn.disabled = false;
+        const form = document.getElementById('categoryForm');
+        submitBtnText.textContent = form.dataset.confirmed ? 'Да, создать новую' : 'Добавить';
+      }
+    }
+
+    // Показать уведомление
+    function showToast(message, isError = false) {
+      const toast = document.createElement('div');
+      toast.className = `toast ${isError ? 'error' : ''}`;
+      toast.textContent = message;
+      document.body.appendChild(toast);
+
+      setTimeout(() => {
+        toast.remove();
+      }, 3000);
+    }
+
+    // Закрытие модалок по клику вне их
+    document.getElementById('passwordModal').addEventListener('click', (e) => {
+      if (e.target.id === 'passwordModal') closePasswordModal();
+    });
+    
+    document.getElementById('productModal').addEventListener('click', (e) => {
+      if (e.target.id === 'productModal') closeProductModal();
+    });
+    
+    document.getElementById('categoryModal').addEventListener('click', (e) => {
+      if (e.target.id === 'categoryModal') closeCategoryModal();
+    });
+
+    // Element SDK конфигурация
+    const defaultConfig = {
+      company_name: "Zerkalo Ideal",
+      hero_title: "Премиум зеркала для вашего интерьера",
+      hero_subtitle: "Трансформируйте пространство с нашими эксклюзивными зеркалами р��чной работы. Качество, стиль и элегантность в каждой детали.",
+      catalog_title: "Наша коллекция",
+      contact_title: "Свяжитесь с нами"
+    };
+
+    async function onConfigChange(config) {
+      const companyName = config.company_name || defaultConfig.company_name;
+      const heroTitle = config.hero_title || defaultConfig.hero_title;
+      const heroSubtitle = config.hero_subtitle || defaultConfig.hero_subtitle;
+      const catalogTitle = config.catalog_title || defaultConfig.catalog_title;
+      const contactTitle = config.contact_title || defaultConfig.contact_title;
+
+      document.getElementById('companyName').textContent = companyName;
+      document.getElementById('heroTitle').textContent = heroTitle;
+      document.getElementById('heroSubtitle').textContent = heroSubtitle;
+      document.getElementById('catalogTitle').textContent = catalogTitle;
+      document.getElementById('contactTitle').textContent = contactTitle;
+    }
+
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      };
+    }
+
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ["company_name", config.company_name || defaultConfig.company_name],
+        ["hero_title", config.hero_title || defaultConfig.hero_title],
+        ["hero_subtitle", config.hero_subtitle || defaultConfig.hero_subtitle],
+        ["catalog_title", config.catalog_title || defaultConfig.catalog_title],
+        ["contact_title", config.contact_title || defaultConfig.contact_title]
+      ]);
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9b66588b44440db3',t:'MTc2NzE0ODEzMS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
